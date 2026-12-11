@@ -1,0 +1,14 @@
+# Build artifacts & local IDE output
+build/
+target/
+*.war
+*.class
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Local secrets (never commit API keys or production DB credentials)
+.env
+*.local.properties

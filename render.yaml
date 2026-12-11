@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sharecircle
+    runtime: docker
+    plan: free
+    healthCheckPath: /home
+    envVars:
+      - key: SHARECIRCLE_DB_URL
+        sync: false
+      - key: SHARECIRCLE_DB_USER
+        sync: false
+      - key: SHARECIRCLE_DB_PASSWORD
+        sync: false

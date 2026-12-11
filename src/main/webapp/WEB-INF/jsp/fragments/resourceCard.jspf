@@ -1,0 +1,49 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<article class="resource-card">
+    <div>
+        <div class="resource-card-top">
+            <span class="badge ${cardItem.resourceType == 'DONATION' ? 'badge-blue' : 'badge-green'}">
+                <c:out value="${cardItem.typeLabel}"/>
+            </span>
+            <c:choose>
+                <c:when test="${cardItem.availability == 'AVAILABLE'}">
+                    <span class="badge badge-green">Available</span>
+                </c:when>
+                <c:when test="${cardItem.availability == 'RESERVED'}">
+                    <span class="badge badge-amber">Reserved</span>
+                </c:when>
+                <c:otherwise>
+                    <span class="badge badge-grey">Unavailable</span>
+                </c:otherwise>
+            </c:choose>
+        </div>
+
+        <h3>
+            <a href="${pageContext.request.contextPath}/resource?id=${cardItem.resourceId}">
+                <c:out value="${cardItem.title}"/>
+            </a>
+        </h3>
+        <p class="resource-desc"><c:out value="${cardItem.description}"/></p>
+    </div>
+
+    <div>
+        <div class="resource-meta">
+            <span><c:out value="${cardItem.categoryName}"/></span>
+            <span>&bull; <c:out value="${cardItem.location}"/></span>
+            <span>&bull; <c:out value="${cardItem.conditionLabel}"/></span>
+            <c:if test="${cardItem.resourceType == 'LENDING' and not empty cardItem.returnPeriodDays}">
+                <span>&bull; <c:out value="${cardItem.returnPeriodDays}"/>d loan</span>
+            </c:if>
+        </div>
+
+        <div class="resource-card-footer">
+            <span class="owner-chip">
+                By <strong><c:out value="${cardItem.ownerName}"/></strong>
+                (&#9733; <c:out value="${cardItem.ownerTrustScore}"/>)
+            </span>
+            <a class="btn btn-secondary btn-sm" href="${pageContext.request.contextPath}/resource?id=${cardItem.resourceId}">
+                View Details
+            </a>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,10 @@
+build/
+.settings/
+.project
+.classpath
+database/
+docs/
+scripts/
+test/
+*.md
+.git/

@@ -1,0 +1,37 @@
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4 style="color: var(--green-800); margin-bottom: 0.5rem;">ShareCircle</h4>
+                <p style="margin-bottom: 0.5rem;">
+                    A neighborhood-first resource sharing network helping communities lend, borrow, and donate everyday items instead of buying duplicates.
+                </p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 0.5rem;">Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+                    <li><a href="${pageContext.request.contextPath}/resources">Browse Resources</a></li>
+                    <li><a href="${pageContext.request.contextPath}/about">About Us</a></li>
+                    <li><a href="${pageContext.request.contextPath}/contact">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 0.5rem;">Community</h4>
+                <ul class="footer-links">
+                    <li><a href="${pageContext.request.contextPath}/register">Create Member Account</a></li>
+                    <li><a href="${pageContext.request.contextPath}/login">Member Login</a></li>
+                    <li><a href="${pageContext.request.contextPath}/login?mode=admin">Administrator Login</a></li>
+                    <li><a href="${pageContext.request.contextPath}/insights">Demand Intelligence</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ShareCircle &ndash; Community Resource Sharing Network</span>
+            <span>Built with Java Servlets, JSP, JDBC &amp; MySQL &bull; Reuse &bull; Reduce Waste &bull; Share Together</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

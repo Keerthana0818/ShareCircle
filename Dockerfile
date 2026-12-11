@@ -15,10 +15,17 @@ RUN mkdir -p /app/stage/WEB-INF/classes \
 
 FROM tomcat:10.1-jdk17
 
-RUN rm -rf /usr/local/tomcat/webapps/*
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends mariadb-server \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/tomcat/webapps/*
+
 COPY --from=builder /app/ROOT.war /usr/local/tomcat/webapps/ROOT.war
+COPY database /app/database
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
+    && chmod +x /usr/local/bin/docker-entrypoint.sh
 
 EXPOSE 8080
 
-# Render injects $PORT; update Tomcat HTTP connector port dynamically before starting
-CMD ["sh", "-c", "sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/\" /usr/local/tomcat/conf/server.xml && exec catalina.sh run"]
+CMD ["/usr/local/bin/docker-entrypoint.sh"]
